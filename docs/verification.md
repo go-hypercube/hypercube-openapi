@@ -24,3 +24,17 @@ under `/tmp/hypercube-openapi-*`, retaining module checksum verification.
 
 Before GitHub CI can run, publish the new repository and make the pinned core
 commit available remotely. No repository publication or branch push was performed.
+
+## CI convention alignment
+
+The workflow now follows the existing repositories' PR event filters,
+concurrency cancellation, approval environment policy and final `CI` result.
+Tests and lint both depend on approval; failed, skipped and cancelled jobs do
+not satisfy the final check.
+
+After the workflow changes, `make ci-check` and `make ci-test` both passed against
+the pinned framework revision above. Logs and exact revision manifests are in
+`/tmp/hypercube-ci-w2zd4oc2` and `/tmp/hypercube-ci-9wmypinm`. YAML dependency
+structure and the final jq gate's success/failure/skip/cancellation behavior
+were also checked locally. The local checker does not execute GitHub environment
+approvals or the golangci-lint action.
