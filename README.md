@@ -81,8 +81,7 @@ include `Server.AfterRoutes` and `Route.Info` from issue #32. Publishing and CI
 pinning require publishing that core revision first; never substitute current
 sibling branches for declared compatibility checks.
 
-Run `go mod tidy`, `make fmt`, `make test`, `make lint`, `make race`,
-`make ci-check` and `make ci-test`. See [local CI](docs/local-ci.md).
+Run `go mod tidy`, `make fmt`, `make test`, `make lint`, and `make race`.
 
 See [authenticated contracts](docs/authenticated.md) for a complete route
 registration example using `hypercube-auth` and localized request commands.
